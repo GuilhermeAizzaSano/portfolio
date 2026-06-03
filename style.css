@@ -277,8 +277,23 @@ button {
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 160px 0 90px;
+  padding: 168px 0 90px;
   position: relative;
+  overflow: hidden;
+}
+
+/* Brilho atmosférico de petróleo — discreto, atrás do retrato */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -14%;
+  right: -8%;
+  width: 56%;
+  height: 92%;
+  background: radial-gradient(closest-side, var(--accent-soft), transparent 70%);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* Filete editorial atrás do conteúdo */
@@ -289,9 +304,127 @@ button {
   bottom: 0;
   height: 1px;
   background: var(--line-soft);
+  z-index: 2;
 }
 
-.hero-inner { width: 100%; }
+.hero-inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+}
+
+/* Escalonamento de entrada — uma orquestração no carregamento */
+.hero-text > .reveal:nth-child(1) { transition-delay: 0.05s; }
+.hero-text > .reveal:nth-child(2) { transition-delay: 0.14s; }
+.hero-text > .reveal:nth-child(3) { transition-delay: 0.23s; }
+.hero-text > .reveal:nth-child(4) { transition-delay: 0.32s; }
+.hero-text > .reveal:nth-child(5) { transition-delay: 0.41s; }
+.hero-portrait { transition-delay: 0.46s; }
+
+/* ----- Retrato editorial ----- */
+.hero-portrait {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 372px;
+  margin: 0;
+}
+
+/* Moldura dupla deslocada — passe-partout de revista */
+.hero-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate(15px, 15px);
+  border: 1px solid var(--accent);
+  opacity: 0.5;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.portrait-plate {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+.portrait-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  /* Duotone quente: tira o cinza de estúdio e integra ao carvão */
+  filter: grayscale(1) contrast(1.06) brightness(0.92);
+  transition: filter 0.6s var(--ease), transform 0.9s var(--ease);
+}
+
+/* Beijo de petróleo no topo + vinheta que funde a base no fundo da página */
+.portrait-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(165deg, rgba(127, 168, 163, 0.20) 0%, transparent 40%),
+    linear-gradient(to bottom, transparent 46%, rgba(21, 19, 15, 0.5) 80%, var(--bg) 100%);
+}
+
+/* Grão filmico para casar com a textura da página */
+.portrait-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+.hero-portrait:hover .portrait-plate img {
+  filter: grayscale(0.5) contrast(1.04) brightness(0.99);
+  transform: scale(1.02);
+}
+
+.portrait-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-left: 2px;
+}
+
+.fig-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.fig-text {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Reveal do retrato: sobe e revela junto com uma leve abertura */
+.hero-portrait.reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+
+.hero-portrait.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
 
 .hero-kicker {
   display: inline-flex;
@@ -314,9 +447,9 @@ button {
 .hero-name {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3.4rem, 11vw, 9rem);
-  line-height: 0.96;
-  letter-spacing: -0.035em;
+  font-size: clamp(3rem, 6.4vw, 5.7rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
   color: var(--ink);
   margin-bottom: 30px;
 }
@@ -974,6 +1107,19 @@ button {
   .about-grid { grid-template-columns: 1fr; }
   .about-card { position: static; }
   .contact-inner { grid-template-columns: 1fr; }
+
+  /* Hero empilha: texto, depois retrato */
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: clamp(40px, 8vw, 56px);
+  }
+  .hero-text { order: 1; }
+  .hero-portrait {
+    order: 2;
+    justify-self: start;
+    max-width: 340px;
+  }
+  .hero::before { width: 80%; opacity: 0.6; }
 }
 
 /* ============================================================
@@ -1011,6 +1157,9 @@ button {
 
   .contact-item { grid-template-columns: 1fr auto; gap: 6px 16px; }
   .ci-label { grid-column: 1 / -1; width: auto; }
+
+  .hero-portrait { max-width: 290px; }
+  .hero-portrait::before { transform: translate(10px, 10px); }
 }
 
 /* ============================================================
