@@ -358,34 +358,30 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: 50% 28%;
-  /* Duotone quente: tira o cinza de estúdio e integra ao carvão */
-  filter: grayscale(1) contrast(1.06) brightness(0.92);
-  transition: filter 0.6s var(--ease), transform 0.9s var(--ease);
+  transition: transform 0.9s var(--ease);
 }
 
-/* Beijo de petróleo no topo + vinheta que funde a base no fundo da página */
+/* Vinheta neutra que funde a base no fundo da página (sem alterar a cor) */
 .portrait-plate::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(165deg, rgba(127, 168, 163, 0.20) 0%, transparent 40%),
-    linear-gradient(to bottom, transparent 46%, rgba(21, 19, 15, 0.5) 80%, var(--bg) 100%);
+    linear-gradient(to bottom, transparent 58%, rgba(21, 19, 15, 0.32) 84%, var(--bg) 100%);
 }
 
-/* Grão filmico para casar com a textura da página */
+/* Grão filmico discreto para casar com a textura da página */
 .portrait-grain {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.3;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
 }
 
 .hero-portrait:hover .portrait-plate img {
-  filter: grayscale(0.5) contrast(1.04) brightness(0.99);
   transform: scale(1.02);
 }
 
@@ -447,11 +443,11 @@ button {
 .hero-name {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3rem, 6.4vw, 5.7rem);
-  line-height: 0.98;
+  font-size: clamp(2.6rem, 5.5vw, 4.9rem);
+  line-height: 0.99;
   letter-spacing: -0.03em;
   color: var(--ink);
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 .hero-name em {
@@ -462,19 +458,19 @@ button {
 
 .hero-role {
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 2.4vw, 1.45rem);
+  font-size: clamp(0.98rem, 2vw, 1.25rem);
   font-style: italic;
   font-weight: 400;
   color: var(--ink-2);
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .hero-lede {
   color: var(--ink-2);
-  font-size: 1.12rem;
-  line-height: 1.75;
+  font-size: 1.02rem;
+  line-height: 1.72;
   max-width: 56ch;
-  margin-bottom: 46px;
+  margin-bottom: 42px;
 }
 
 .hero-cta {
@@ -1006,6 +1002,7 @@ button {
 
 .contact-sub {
   color: var(--ink-2);
+  font-size: 0.96rem;
   max-width: 42ch;
 }
 
@@ -1036,7 +1033,7 @@ button {
 
 .ci-value {
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  font-size: clamp(0.98rem, 1.8vw, 1.18rem);
   color: var(--ink);
   transition: color var(--dur);
   word-break: break-word;
